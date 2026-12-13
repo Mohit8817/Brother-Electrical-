@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
@@ -37,51 +38,73 @@ export function HeroBannerSlider({ slides }: { slides: HeroBannerSlide[] }) {
 
   return (
     <section className="relative w-full overflow-hidden bg-navy-dark text-white">
-      <Image
-        key={current.id}
-        src={current.image}
-        alt={current.imageAlt}
-        fill
-        sizes="100vw"
-        className="object-cover object-center opacity-35 transition-opacity duration-500"
-        priority
-      />
+      {/* Smooth Crossfade + Subtle Scale Background Image */}
+      <AnimatePresence mode="sync">
+        <motion.div
+          key={current.id}
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 0.35, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={current.image}
+            alt={current.imageAlt}
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+            priority
+          />
+        </motion.div>
+      </AnimatePresence>
+
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/85 to-navy-dark/70"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-accent/40 bg-navy-light/80 px-4 py-1.5 text-xs font-semibold text-amber-accent backdrop-blur-xs sm:text-sm">
-            <MapPin className="h-4 w-4 shrink-0" />
-            <span>{current.badge}</span>
-          </div>
-
-          <h1 className="mt-6 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
-            {current.headline}
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-xl">
-            {current.subtitle}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href={current.primaryCtaHref}
-              className="inline-flex items-center gap-2 rounded-lg bg-amber-accent px-7 py-4 text-sm font-bold text-navy-dark shadow-md transition hover:bg-amber-400 sm:text-base"
+        <div className="min-h-[300px] max-w-3xl sm:min-h-[330px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span>{current.primaryCtaLabel}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href={SITE_CONFIG.phoneHref}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20 sm:text-base"
-            >
-              <Phone className="h-4 w-4 text-amber-accent" />
-              <span>{current.secondaryCtaLabel}</span>
-            </a>
-          </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-accent/40 bg-navy-light/80 px-4 py-1.5 text-xs font-semibold text-amber-accent backdrop-blur-xs sm:text-sm">
+                <MapPin className="h-4 w-4 shrink-0" />
+                <span>{current.badge}</span>
+              </div>
+
+              <h1 className="mt-6 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
+                {current.headline}
+              </h1>
+
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-xl">
+                {current.subtitle}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href={current.primaryCtaHref}
+                  className="inline-flex items-center gap-2 rounded-lg bg-amber-accent px-7 py-4 text-sm font-bold text-navy-dark shadow-md transition hover:bg-amber-400 sm:text-base"
+                >
+                  <span>{current.primaryCtaLabel}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20 sm:text-base"
+                >
+                  <Phone className="h-4 w-4 text-amber-accent" />
+                  <span>{current.secondaryCtaLabel}</span>
+                </a>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Bottom Trust Strip + Slide Controls */}
@@ -118,7 +141,7 @@ export function HeroBannerSlider({ slides }: { slides: HeroBannerSlide[] }) {
                     type="button"
                     onClick={() => setActiveIndex(index)}
                     aria-label={`Show banner ${index + 1}`}
-                    className={`h-2 rounded-full transition-all ${
+                    className={`h-2 rounded-full transition-all duration-300 ${
                       index === activeIndex
                         ? "w-6 bg-amber-accent"
                         : "w-2 bg-white/40 hover:bg-white/70"
