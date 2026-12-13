@@ -5,12 +5,10 @@ import {
   ArrowRight,
   Building2,
   CalendarCheck,
-  CheckCircle2,
   Flame,
   Headphones,
   MapPin,
   MessageCircle,
-  Phone,
   SearchCheck,
   ShieldCheck,
   Sparkles,
@@ -18,6 +16,11 @@ import {
 } from "lucide-react";
 import { MotionReveal } from "@/components/MotionWrapper";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
+import { HeroBannerSlider } from "@/components/HeroBannerSlider";
+import {
+  HERO_BANNER_SLIDES,
+  OTHER_MAINTENANCE_BANNER,
+} from "@/data/banners";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { GALLERY_ITEMS } from "@/data/gallery";
 import {
@@ -49,72 +52,8 @@ export default function HomePage() {
 
   return (
     <>
-      {/* B. Full-Width Hero Banner */}
-      <section className="relative w-full overflow-hidden bg-navy-dark text-white">
-        <Image
-          src="/images/hero-electrician.jpg"
-          alt="Indian electrician inspecting residential MCB distribution board in Lucknow"
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-35"
-          priority
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/85 to-navy-dark/70"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-accent/40 bg-navy-light/80 px-4 py-1.5 text-xs font-semibold text-amber-accent backdrop-blur-xs sm:text-sm">
-              <MapPin className="h-4 w-4" />
-              <span>Serving Homes &amp; Businesses Across Lucknow</span>
-            </div>
-
-            <h1 className="mt-6 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
-              Reliable Home Electrical &amp; Plumbing Services in Lucknow
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-xl">
-              From electrical installations to plumbing repairs, get
-              professional home maintenance services at your doorstep across
-              Lucknow.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-amber-accent px-7 py-4 text-sm font-bold text-navy-dark shadow-md transition hover:bg-amber-400 sm:text-base"
-              >
-                <span>Book a Service</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20 sm:text-base"
-              >
-                <Phone className="h-4 w-4 text-amber-accent" />
-                <span>Call Now</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-3 border-t border-white/15 pt-6 text-sm text-slate-200 sm:grid-cols-3">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-accent" />
-              <span>Residential &amp; Office Solutions</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-accent" />
-              <span>Electrical, Plumbing &amp; Lighting</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-accent" />
-              <span>Dedicated Local Lucknow Team</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* B. Full-Width Configurable & Switchable Hero Banner */}
+      <HeroBannerSlider slides={HERO_BANNER_SLIDES} />
 
       {/* C. Services Overview */}
       <section className="bg-surface py-16 sm:py-20">
@@ -189,8 +128,8 @@ export default function HomePage() {
       {/* C2. Full-Width Highlight Banner: Other Maintenance Services */}
       <section className="relative w-full overflow-hidden bg-navy py-16 text-white sm:py-20">
         <Image
-          src="/images/pendant-cove-lights.jpeg"
-          alt="Decorative pendant lights and cove LED lighting installation"
+          src={OTHER_MAINTENANCE_BANNER.backgroundImage}
+          alt={OTHER_MAINTENANCE_BANNER.backgroundAlt}
           fill
           sizes="100vw"
           className="object-cover object-center opacity-20"
@@ -204,15 +143,13 @@ export default function HomePage() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-accent/40 bg-amber-accent/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-accent">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Highlighted Category • अन्य मेंटेनेंस कार्य</span>
+              <span>{OTHER_MAINTENANCE_BANNER.badge}</span>
             </span>
             <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Other Maintenance Services — Lighting, Geysers &amp; Office Setup
+              {OTHER_MAINTENANCE_BANNER.headline}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-200 sm:text-lg">
-              Specialized installations for modern homes and offices in Lucknow:
-              designer LED &amp; pendant lighting, storage &amp; instant geyser
-              fitting, office workstation wiring, and electrical fault checking.
+              {OTHER_MAINTENANCE_BANNER.subtitle}
             </p>
           </div>
 
